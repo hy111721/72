@@ -22,12 +22,18 @@ def _save_tasks(tasks):
         json.dump(tasks, f, ensure_ascii=False, indent=2)
 
 
-def add_task(content, priority="中"):
+def add_task(content, priority="中", due=""):
     tasks = _load_tasks()
     task_id = max((t["id"] for t in tasks), default=0) + 1
-    tasks.append({"id": task_id, "content": content, "done": False, "priority": priority})
+    tasks.append({
+        "id": task_id,
+        "content": content,
+        "done": False,
+        "priority": priority,
+        "due": due,
+    })
     _save_tasks(tasks)
-    print(f"已添加任务 #{task_id}: {content}（优先级：{priority}）")
+    print(f"已添加任务 #{task_id}: {content}（优先级：{priority}，截止日期：{due or '未设置'}）")
 
 
 def list_tasks():
@@ -37,7 +43,8 @@ def list_tasks():
         return
     for t in tasks:
         mark = "[x]" if t["done"] else "[ ]"
-        print(f"{mark} #{t['id']} [{t['priority']}] {t['content']}")
+        due = t.get("due") or "未设置"
+        print(f"{mark} #{t['id']} [{t['priority']}] (截止: {due}) {t['content']}")
 
 
 def done_task(task_id):
@@ -68,6 +75,7 @@ def main():
     p_add = sub.add_parser("add", help="添加任务")
     p_add.add_argument("content", help="任务内容")
     p_add.add_argument("--priority", default="中", choices=["高", "中", "低"], help="任务优先级")
+    p_add.add_argument("--due", default="", help="任务截止日期，如 2026-11-20")
 
     sub.add_parser("list", help="查看任务列表")
 
@@ -79,7 +87,7 @@ def main():
 
     args = parser.parse_args()
     if args.command == "add":
-        add_task(args.content, args.priority)
+        add_task(args.content, args.priority, args.due)
     elif args.command == "list":
         list_tasks()
     elif args.command == "done":

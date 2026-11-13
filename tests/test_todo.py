@@ -51,6 +51,11 @@ class TestTodo(unittest.TestCase):
         tasks = self._read()
         self.assertEqual(tasks[0]["priority"], "高")
 
+    def test_add_due_date(self):
+        todo.add_task("提交报告", due="2026-11-20")
+        tasks = self._read()
+        self.assertEqual(tasks[0]["due"], "2026-11-20")
+
     def test_id_increments(self):
         todo.add_task("a")
         todo.add_task("b")
