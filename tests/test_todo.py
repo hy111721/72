@@ -46,6 +46,11 @@ class TestTodo(unittest.TestCase):
         self.assertEqual(len(tasks), 1)
         self.assertEqual(tasks[0]["id"], 2)
 
+    def test_add_priority(self):
+        todo.add_task("紧急任务", priority="高")
+        tasks = self._read()
+        self.assertEqual(tasks[0]["priority"], "高")
+
     def test_id_increments(self):
         todo.add_task("a")
         todo.add_task("b")

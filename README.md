@@ -13,6 +13,7 @@
 ## 功能特性
 
 - 添加待办任务
+- 为任务设置优先级（高 / 中 / 低）
 - 查看全部任务列表
 - 标记任务为已完成
 - 删除指定任务
@@ -44,6 +45,12 @@ python src/todo.py -h
 
 ```bash
 python src/todo.py add "完成开源文化运动报告"
+```
+
+添加一条高优先级任务：
+
+```bash
+python src/todo.py add "准备课堂汇报" --priority 高
 ```
 
 查看任务列表：
