@@ -22,12 +22,12 @@ def _save_tasks(tasks):
         json.dump(tasks, f, ensure_ascii=False, indent=2)
 
 
-def add_task(content):
+def add_task(content, due=""):
     tasks = _load_tasks()
     task_id = max((t["id"] for t in tasks), default=0) + 1
-    tasks.append({"id": task_id, "content": content, "done": False})
+    tasks.append({"id": task_id, "content": content, "done": False, "due": due})
     _save_tasks(tasks)
-    print(f"已添加任务 #{task_id}: {content}")
+    print(f"已添加任务 #{task_id}: {content}（截止日期：{due or '未设置'}）")
 
 
 def list_tasks():
@@ -37,7 +37,7 @@ def list_tasks():
         return
     for t in tasks:
         mark = "[x]" if t["done"] else "[ ]"
-        print(f"{mark} #{t['id']} {t['content']}")
+        print(f"{mark} #{t['id']} (截止: {t['due'] or '未设置'}) {t['content']}")
 
 
 def done_task(task_id):
@@ -67,6 +67,7 @@ def main():
 
     p_add = sub.add_parser("add", help="添加任务")
     p_add.add_argument("content", help="任务内容")
+    p_add.add_argument("--due", default="", help="任务截止日期，如 2026-11-20")
 
     sub.add_parser("list", help="查看任务列表")
 
@@ -78,7 +79,7 @@ def main():
 
     args = parser.parse_args()
     if args.command == "add":
-        add_task(args.content)
+        add_task(args.content, args.due)
     elif args.command == "list":
         list_tasks()
     elif args.command == "done":
